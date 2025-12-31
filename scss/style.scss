@@ -1,0 +1,468 @@
+// ==========================================================================
+// VARIABILI
+// ==========================================================================
+$color-primary: #ff0066;
+$color-primary-dark: #cc0052;
+$color-secondary: #f08fbf;
+$color-bg-dark: #000;
+$color-bg-dark-light: #1d1c1c;
+$color-bg-darker: rgb(23, 22, 23);
+$color-bg-gray: #2a2a2a;
+$color-bg-gray-light: #373737;
+$color-bg-gray-medium: #495057;
+$color-bg-gray-dark: rgba(45, 43, 43, 0.9);
+$color-text-light: #fff;
+$color-text-gray: #adb5bd;
+$color-text-placeholder: #cccccc;
+$color-text-placeholder-dark: #4a4547;
+$color-border-light: rgba(255, 255, 255, 0.25);
+$color-overlay: rgba(0, 0, 0, 0.7);
+$color-glow: rgba(248, 235, 235, 0.3);
+$color-focus-shadow: rgba(255, 0, 102, 0.25);
+
+$breakpoint-sm: 576px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 992px;
+$breakpoint-xl: 1200px;
+
+// ==========================================================================
+// IMPOSTAZIONI GENERALI
+// ==========================================================================
+body {
+  background-color: $color-bg-dark;
+  color: $color-text-light;
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  min-height: 768px; // Altezza minima per dispositivi mobile
+}
+
+// CLASSI UTILITY RIUTILIZZABILI
+// ==========================================================================
+.code-pink {
+  color: $color-primary;
+  font-weight: bold;
+}
+
+// STILI PER BOTTONI RIUTILIZZABILI
+// ==========================================================================
+.btn-pink {
+  background-color: $color-primary;
+  color: white;
+  border: none;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background-color: $color-primary-dark;
+    color: white;
+    transform: scale(1.02);
+  }
+}
+
+// ==========================================================================
+// STILI PER LOGO (tutte le pagine)
+// ==========================================================================
+.logo-img {
+  height: 30px;
+  width: auto;
+  display: block;
+}
+
+.logo-inline {
+  height: 25px;
+  width: auto;
+  vertical-align: middle;
+  display: inline-block;
+  margin-left: -5px;
+}
+
+// ==========================================================================
+// STILI INDEX.HTML
+// ==========================================================================
+// Sfondo grid con overlay
+.bg-grid {
+  position: relative;
+  min-height: 500px;
+  overflow: hidden;
+  flex: 1;
+}
+
+.bg-grid-tiles {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: auto;
+  z-index: 0;
+
+  @media (min-width: $breakpoint-md) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @media (min-width: $breakpoint-xl) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.bg-grid-tile {
+  background-size: cover;
+  background-position: center;
+  filter: brightness(1.2);
+  min-height: 150px;
+
+  @media (min-width: $breakpoint-md) {
+    min-height: 200px;
+  }
+}
+
+.overlay-dark {
+  position: absolute;
+  inset: 0;
+  background: $color-overlay;
+  z-index: 1;
+}
+
+// Box di registrazione con bordi laterali
+.registration-box {
+  position: relative;
+  padding: 24px !important;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: -20px;
+    bottom: -20px;
+    width: 2px;
+    background-color: $color-border-light;
+  }
+
+  &::before {
+    left: -20px;
+  }
+
+  &::after {
+    right: -20px;
+  }
+}
+
+// Form di registrazione nella pagina index
+.registration-form {
+  .email-input {
+    flex: 1;
+    background-color: $color-bg-gray;
+    border: none;
+    padding: 15px;
+
+    &::placeholder {
+      color: $color-text-placeholder;
+    }
+
+    &:focus {
+      background-color: $color-bg-gray-light;
+      color: $color-text-light;
+      outline: none;
+      box-shadow: none;
+    }
+  }
+}
+
+.btn-registrati {
+  height: 50px;
+}
+
+// ==========================================================================
+// STILI REGISTRAZIONE.HTML
+// ==========================================================================
+// Step di progresso
+.registration-progress {
+  margin-bottom: 5px;
+}
+
+.progress-step {
+  text-align: center;
+  flex: 1;
+  margin-bottom: -40px;
+
+  &.completed {
+    .step-circle {
+      background-color: $color-primary;
+    }
+
+    .step-label {
+      color: white;
+    }
+  }
+
+  &.active {
+    .step-circle {
+      background-color: $color-primary;
+      box-shadow: 0 0 0 5px $color-glow;
+    }
+
+    .step-label {
+      color: $color-primary;
+      font-weight: bold;
+    }
+  }
+}
+
+.step-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: $color-bg-gray-medium;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  margin: 0 auto 8px;
+  text-decoration: none;
+}
+
+.step-label {
+  font-size: 12px;
+  color: $color-text-gray;
+}
+
+// Linea tra gli step
+.progress-connector {
+  flex: 6;
+  height: 2px;
+  background-color: $color-bg-gray-medium;
+  margin-top: 20px;
+  margin-left: 5px;
+  margin-right: 5px;
+}
+
+// Stili per il form di registrazione dettagliato
+#registrazioneForm {
+  .form-control {
+    background-color: $color-bg-darker;
+    color: $color-text-light;
+
+    &::placeholder {
+      color: $color-text-placeholder-dark;
+    }
+
+    &:focus {
+      border-color: $color-primary;
+      box-shadow: 0 0 0 0.2rem $color-focus-shadow;
+    }
+  }
+
+  .form-select:focus {
+    border-color: $color-primary;
+    box-shadow: 0 0 0 0.2rem $color-focus-shadow;
+  }
+
+  .form-check-input:focus {
+    border-color: $color-primary;
+    box-shadow: 0 0 0 0.2rem $color-focus-shadow;
+  }
+}
+
+// Stili per select nazione
+select#nazione option {
+  background-color: $color-bg-darker;
+  color: white;
+}
+
+// Checkbox
+.form-check-input:checked {
+  background-color: $color-primary;
+  border-color: $color-primary;
+}
+
+// ==========================================================================
+// STILI  ACCOUNT.HTML E MOVIE.HTML
+// ==========================================================================
+
+// Stili per il search bar
+.search-input {
+  background-color: $color-bg-gray !important;
+  border-color: $color-border-light !important;
+  color: $color-text-light;
+  
+  &:focus {
+    background-color: $color-bg-gray-light !important;
+    border-color: $color-primary !important;
+    box-shadow: 0 0 0 0.2rem $color-focus-shadow !important;
+    color: $color-text-light;
+  }
+  
+  &::placeholder {
+    color: $color-text-placeholder;
+  }
+}
+
+.search-icon {
+  color: $color-primary;
+}
+
+// Carousel hero principale
+.carousel {
+  width: 100%;
+
+  .carousel-item {
+    min-height: 200px;
+
+    img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+
+      @media (min-width: $breakpoint-md) {
+        height: 440px;
+      }
+
+      @media (min-width: $breakpoint-lg) {
+        height: 480px;
+      }
+    }
+  }
+}
+
+// Hero sezione film (movie.html)
+.movie-hero {
+  background: url("https://picsum.photos/id/237/1920/500") right center/cover no-repeat;
+  min-height: 480px;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to right,
+      rgb(0, 0, 0) 0%,
+      rgba(0, 0, 0, 0.95) 25%,
+      rgba(0, 0, 0, 0.8) 45%,
+      rgba(0, 0, 0, 0.4) 70%,
+      rgba(0, 0, 0, 0) 100%
+    );
+    z-index: 1;
+  }
+}
+
+.movie-hero-overlay {
+  position: relative;
+  z-index: 2;
+  min-height: 480px;
+  display: flex;
+  align-items: center;
+}
+
+.movie-meta {
+  color: $color-secondary;
+  font-size: 14px;
+}
+
+// Card film/serie (account.html e movie.html)
+.movie-card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  height: 100%;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0;
+  }
+}
+
+.movie-card-title {
+  position: absolute;
+  left: 10%;
+  top: 10%;
+  color: $color-text-light;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+
+  @media (min-width: $breakpoint-sm) {
+    left: 15%;
+    top: 15%;
+    font-size: 18px;
+  }
+
+  @media (min-width: $breakpoint-md) {
+    left: 20%;
+    top: 20%;
+    font-size: 20px;
+  }
+}
+
+// Carousel per film (movie.html)
+.movie-carousel {
+  .carousel-item {
+    min-height: auto;
+    height: auto;
+  }
+
+  .carousel-inner {
+    height: auto;
+    min-height: auto;
+  }
+
+  .movie-card {
+    height: 100%;
+
+    img {
+      height: 225px;
+      object-fit: cover;
+
+      @media (max-width: $breakpoint-sm) {
+        height: 150px;
+      }
+    }
+  }
+
+  .carousel-control-prev,
+  .carousel-control-next {
+    width: 40px;
+    height: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.7;
+  }
+
+  .carousel-control-prev-icon,
+  .carousel-control-next-icon {
+    background-size: 60%;
+  }
+}
+
+// Dropdown categorie (account.html e movie.html)
+.categorie-menu,
+#categorie-dropdown {
+  max-height: 450px;
+  overflow-y: auto;
+  z-index: 1000;
+}
+
+#categorie-dropdown {
+  max-height: 300px;
+}
+
+// Modal (tutte le pagine)
+.modal-content.bg-dark {
+  background-color: $color-bg-dark-light;
+}
+
+// ==========================================================================
+// FOOTER (tutte le pagine)
+// ==========================================================================
+.footer {
+  background-color: $color-bg-gray-dark;
+  padding: 32px 0 24px;
+  position: relative;
+  z-index: 10;
+  margin-top: auto;
+}

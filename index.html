@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+  <title>HOME PAGE</title>
+</head>
+
+<body class="bg-black text-white d-flex flex-column min-vh-100">
+
+  <!-- NAVBAR -->
+  <header class="bg-dark">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark py-2 py-lg-3">
+      <div class="container-fluid px-3 px-lg-4">
+
+        <a class="navbar-brand d-flex align-items-center" href="index.html">
+          <img src="img/code.png" alt="Logo" class="logo-img">
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarToggler"
+          aria-controls="navbarToggler" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarToggler">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link active" href="#" title="Vai a Home" aria-current="page">Pagina Iniziale</a>
+            </li>
+          </ul>
+
+          <!-- Bottone ACCEDI -->
+          <button type="button" class="btn btn-pink btn-accedi rounded" data-bs-toggle="modal"
+            data-bs-target="#modalAccedi" title="Accedi">ACCEDI</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MODAL ACCEDI -->
+  <div class="modal fade" id="modalAccedi" tabindex="-1" aria-labelledby="modalAccediLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-fullscreen-sm-down">
+      <div class="modal-content bg-dark text-white">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5 code-pink" id="modalAccediLabel">LOGIN</h1>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body">
+          <form>
+            <div class="mb-3">
+              <label for="emailModal" class="form-label">Email</label>
+              <input type="email" class="form-control bg-dark text-white" id="emailModal" name="email" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="password" class="form-label">Password</label>
+              <input type="password" class="form-control bg-dark text-white" id="password" name="password" minlength="8"
+                pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*]).{8,}$" required>
+              <div class="form-text text-white-50">
+                Minimo 8 caratteri, almeno una maiuscola, una minuscola e un numero.
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!--Modal in btn accedi-->
+        <div class="modal-footer">
+          <a href="account.html" class="btn btn-pink btn-sm btn-accedi w-100 w-sm-auto">ACCEDI</a>
+          <a href="registrazione.html"
+            class="btn btn-dark border-white btn-sm btn-accedi w-100 w-sm-auto">REGISTRATI</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <!-- Background -->
+  <main class="bg-grid flex-grow-1">
+    <div class="bg-grid-tiles">
+      <div class="bg-grid-tile" style="background-image:url('https://picsum.photos/600/400?random=1');"></div>
+      <div class="bg-grid-tile" style="background-image:url('https://picsum.photos/600/400?random=2');"></div>
+      <div class="bg-grid-tile" style="background-image:url('https://picsum.photos/600/400?random=3');"></div>
+      <div class="bg-grid-tile" style="background-image:url('https://picsum.photos/600/400?random=4');"></div>
+      <div class="bg-grid-tile" style="background-image:url('https://picsum.photos/600/400?random=5');"></div>
+      <div class="bg-grid-tile" style="background-image:url('https://picsum.photos/600/400?random=6');"></div>
+      <div class="bg-grid-tile" style="background-image:url('https://picsum.photos/600/400?random=7');"></div>
+      <div class="bg-grid-tile" style="background-image:url('https://picsum.photos/600/400?random=8');"></div>
+      <div class="bg-grid-tile" style="background-image:url('https://picsum.photos/600/400?random=9');"></div>
+      <div class="bg-grid-tile" style="background-image:url('https://picsum.photos/600/400?random=10');"></div>
+      <div class="bg-grid-tile" style="background-image:url('https://picsum.photos/600/400?random=11');"></div>
+      <div class="bg-grid-tile" style="background-image:url('https://picsum.photos/600/400?random=12');"></div>
+    </div>
+
+    <!-- Contenuto centrale -->
+    <div class="overlay-dark d-flex justify-content-center align-items-center py-4">
+      <div class="container px-3">
+        <div class="row justify-content-center align-items-center">
+          <div class="col-12 col-md-10 col-lg-8">
+            <div class="bg-dark bg-opacity-75 rounded shadow-lg text-center registration-box">
+              <h1 class="display-5 fw-bold mb-3 mb-md-4">
+                Un mondo di intrattenimento con un semplice click
+              </h1>
+              <p class="text-white mb-3 mb-md-4 text-center">
+                <span class="d-sm-inline">Inserisci qui la tua e-mail ed iscriviti a</span>
+                <img src="img/code.png" alt="Logo" class="logo-inline">
+              </p>
+              <form id="registrationForm" class="registration-form">
+                <div class="row g-2 justify-content-center align-items-center">
+                  <div class="col-12 col-md-8">
+                    <div class="input-group">
+                      <input type="email" class="form-control email-input" placeholder="Indirizzo email" required>
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-auto d-flex justify-content-center">
+                    <a href="registrazione.html"
+                      class="btn btn-pink btn-registrati d-flex align-items-center justify-content-center">REGISTRATI</a>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer mt-auto bg-dark">
+    <div class="container">
+      <div class="row justify-content-center text-center g-3 g-md-4">
+        <div class="col-6 col-md-3">
+          <ul class="list-unstyled mb-0">
+            <li class="mb-2"><a href="#" class="text-secondary text-decoration-none">Privacy</a></li>
+            <li class="mb-2"><a href="#" class="text-secondary text-decoration-none">Contattaci</a></li>
+            <li class="mb-2"><a href="#" class="text-secondary text-decoration-none">Opportunità di lavoro</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-3">
+          <ul class="list-unstyled mb-0">
+            <li class="mb-2"><a href="#" class="text-secondary text-decoration-none">FAQ</a></li>
+            <li class="mb-2"><a href="#" class="text-secondary text-decoration-none">Aiuto</a></li>
+            <li class="mb-2"><a href="#" class="text-secondary text-decoration-none">Informazioni aziendali</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-3">
+          <ul class="list-unstyled mb-0">
+            <li class="mb-2"><a href="#" class="text-secondary text-decoration-none">Account</a></li>
+            <li class="mb-2"><a href="#" class="text-secondary text-decoration-none">Termini di utilizzo</a></li>
+            <li class="mb-2"><a href="#" class="text-secondary text-decoration-none">Preferenze per i cookie</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="row mt-3 mt-md-4">
+        <div class="col-12 text-center">
+          <p class="mb-0 text-secondary small">© 2025 <span class="code-pink">CO</span>DE. Tutti i diritti riservati.
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

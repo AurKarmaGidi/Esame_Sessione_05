@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+  <title>ACCOUNT PAGE</title>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+  <!-- Navbar -->
+  <header class="bg-black">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark py-lg-3">
+      <div class="container-fluid">
+
+        <a class="navbar-brand d-flex align-items-center" href="index.html">
+          <img src="img/code.png" alt="Logo" class="logo-img">
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarToggler"
+          aria-controls="navbarToggler" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarToggler">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link active" href="index.html" title="Vai a Home" aria-current="page">Pagina Iniziale</a>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" id="tipologiaDropdown" role="button"
+                data-bs-toggle="dropdown" aria-expanded="false">
+                Tipologia
+              </a>
+              <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="tipologiaDropdown">
+                <li><a class="dropdown-item" href="#">Film</a></li>
+                <li><a class="dropdown-item" href="#">Serie TV</a></li>
+                <li><a class="dropdown-item" href="#">Documentari</a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                aria-expanded="false">
+                Categorie
+              </a>
+              <ul class="dropdown-menu dropdown-menu-dark categorie-menu" id="categorie-dropdown">
+                <li><a href="#" class="dropdown-item" title="Animazione">Animazione</a></li>
+                <li><a href="#" class="dropdown-item" title="Avventura">Avventura</a></li>
+                <li><a href="#" class="dropdown-item" title="Azione">Azione</a></li>
+                <li><a href="#" class="dropdown-item" title="Biografico">Biografico</a></li>
+                <li><a href="#" class="dropdown-item" title="Commedia">Commedia</a></li>
+                <li><a href="#" class="dropdown-item" title="Comico">Comico</a></li>
+                <li><a href="#" class="dropdown-item" title="Documentario">Documentario</a></li>
+                <li><a href="#" class="dropdown-item" title="Drammatico">Drammatico</a></li>
+                <li><a href="#" class="dropdown-item" title="Erotico">Erotico</a></li>
+                <li><a href="#" class="dropdown-item" title="Fantascienza">Fantascienza</a></li>
+                <li><a href="#" class="dropdown-item" title="Fantasy">Fantasy</a></li>
+                <li><a href="#" class="dropdown-item" title="Giallo">Giallo</a></li>
+                <li><a href="#" class="dropdown-item" title="Guerra">Guerra</a></li>
+                <li><a href="#" class="dropdown-item" title="Horror">Horror</a></li>
+                <li><a href="#" class="dropdown-item" title="Mitologico">Mitologico</a></li>
+                <li><a href="#" class="dropdown-item" title="Musicale">Musicale</a></li>
+                <li><a href="#" class="dropdown-item" title="Noir">Noir</a></li>
+                <li><a href="#" class="dropdown-item" title="Politico">Politico</a></li>
+                <li><a href="#" class="dropdown-item" title="Poliziesco">Poliziesco</a></li>
+                <li><a href="#" class="dropdown-item" title="Religioso">Religioso</a></li>
+                <li><a href="#" class="dropdown-item" title="Sentimentale">Sentimentale</a></li>
+                <li><a href="#" class="dropdown-item" title="Spionaggio">Spionaggio</a></li>
+                <li><a href="#" class="dropdown-item" title="Sportivo">Sportivo</a></li>
+                <li><a href="#" class="dropdown-item" title="Storico">Storico</a></li>
+                <li><a href="#" class="dropdown-item" title="Thriller">Thriller</a></li>
+                <li><a href="#" class="dropdown-item" title="Western">Western</a></li>
+              </ul>
+            </li>
+          </ul>
+
+          <!-- Search -->
+          <form class="d-flex align-items-center mb-2 mb-lg-0" role="search">
+            <div class="input-group input-group-sm">
+              <input class="form-control search-input" type="search" placeholder="Cerca" aria-label="Cerca">
+              <span class="input-group-text bg-transparent border-0">
+                <i class="bi bi-search search-icon"></i>
+              </span>
+            </div>
+          </form>
+
+          <!-- Utente -->
+          <div class="dropdown ms-lg-3 mt-2 mt-lg-0">
+            <a class="text-white text-decoration-none dropdown-toggle d-flex align-items-center" href="#" role="button"
+              data-bs-toggle="dropdown" aria-expanded="false">
+              <span class="me-1">
+                <i class="bi bi-person-fill" style="font-size: 30px;"></i>
+              </span>
+              <span>Utente Admin</span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark">
+              <li><a class="dropdown-item code-pink" href="index.html">Profilo</a></li>
+              <li><a class="dropdown-item code-pink" href="index.html">Esci</a></li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </nav>
+
+    <!-- Carosello -->
+    <div id="carousel_1" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#carousel_1" data-bs-slide-to="0" class="active" aria-current="true"
+          aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#carousel_1" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#carousel_1" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        <button type="button" data-bs-target="#carousel_1" data-bs-slide-to="3" aria-label="Slide 4"></button>
+      </div>
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="https://picsum.photos/1920/500?random=1" class="d-block" alt="Immagine_1">
+        </div>
+        <div class="carousel-item">
+          <img src="https://picsum.photos/1920/500?random=2" class="d-block" alt="Immagine_2">
+        </div>
+        <div class="carousel-item">
+          <img src="https://picsum.photos/1920/500?random=3" class="d-block" alt="Immagine_3">
+        </div>
+        <div class="carousel-item">
+          <img src="https://picsum.photos/1920/500?random=4" class="d-block" alt="Immagine_4">
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#carousel_1" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#carousel_1" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Sezione Film e Serie -->
+  <main class="container-fluid px-3 px-sm-4 py-4 flex-grow-1" style="background-color: rgb(28, 28, 28);">
+
+    <!-- Sezione Film -->
+    <section class="mb-4">
+      <div class="d-flex mb-2">
+        <h2 class="section-title h5 code-pink me-1">Film</h2>
+        <h2 class="section-title h5"> / Novità</h2>
+      </div>
+
+      <div class="row row-cols-2 row-cols-sm-3 row-cols-md-5 g-2 g-sm-3">
+        <div class="col">
+          <a href="movie.html" class="text-decoration-none movie-card h-100">
+            <img src="https://picsum.photos/400/225?random=1" class="img-fluid" alt="FILM1">
+            <span class="movie-card-title">L'inganno</span>
+          </a>
+        </div>
+
+        <div class="col">
+          <a href="movie.html" class="text-decoration-none movie-card h-100">
+            <img src="https://picsum.photos/id/237/400/225" class="img-fluid" alt="FILM2">
+            <span class="movie-card-title">Nathan</span>
+          </a>
+        </div>
+
+        <div class="col">
+          <a href="movie.html" class="text-decoration-none movie-card h-100">
+            <img src="https://picsum.photos/400/225?random=3" class="img-fluid" alt="FILM3">
+            <span class="movie-card-title">Come stelle</span>
+          </a>
+        </div>
+
+        <div class="col">
+          <a href="movie.html" class="text-decoration-none movie-card h-100">
+            <img src="https://picsum.photos/400/225?random=4" class="img-fluid" alt="FILM4">
+            <span class="movie-card-title">Fino alla fine</span>
+          </a>
+        </div>
+
+        <div class="col">
+          <a href="movie.html" class="text-decoration-none movie-card h-100">
+            <img src="https://picsum.photos/400/225?random=5" class="img-fluid" alt="FILM5">
+            <span class="movie-card-title">Non sogno</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sezione Serie TV -->
+    <section class="mb-1">
+      <div class="d-flex mb-2">
+        <h2 class="section-title h5 code-pink me-1">Serie TV</h2>
+        <h2 class="section-title h5"> / Novità</h2>
+      </div>
+      <div class="row row-cols-2 row-cols-sm-3 row-cols-md-5 g-2 g-sm-3">
+        <div class="col">
+          <a href="movie.html" class="text-decoration-none movie-card h-100">
+            <img src="https://picsum.photos/400/225?random=6" class="img-fluid" alt="SERIETV1">
+            <span class="movie-card-title">Guarda il mare</span>
+          </a>
+        </div>
+        <div class="col">
+          <a href="movie.html" class="text-decoration-none movie-card h-100">
+            <img src="https://picsum.photos/400/225?random=7" class="img-fluid" alt="SERIETV2">
+            <span class="movie-card-title">Spartacus</span>
+          </a>
+        </div>
+        <div class="col">
+          <a href="movie.html" class="text-decoration-none movie-card h-100">
+            <img src="https://picsum.photos/400/225?random=8" class="img-fluid" alt="SERIETV3">
+            <span class="movie-card-title">è tardi</span>
+          </a>
+        </div>
+        <div class="col">
+          <a href="movie.html" class="text-decoration-none movie-card h-100">
+            <img src="https://picsum.photos/400/225?random=9" class="img-fluid" alt="SERIETV4">
+            <span class="movie-card-title">L'alba rossa</span>
+          </a>
+        </div>
+        <div class="col">
+          <a href="movie.html" class="text-decoration-none movie-card h-100">
+            <img src="https://picsum.photos/400/225?random=10" class="img-fluid" alt="SERIETV5">
+            <span class="movie-card-title">Tulipani</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer mt-auto bg-dark">
+    <div class="container">
+      <div class="row justify-content-center text-center g-3 g-md-4">
+        <div class="col-6 col-md-3">
+          <ul class="list-unstyled mb-0">
+            <li class="mb-2"><a href="#" class="text-secondary text-decoration-none">Privacy</a></li>
+            <li class="mb-2"><a href="#" class="text-secondary text-decoration-none">Contattaci</a></li>
+            <li class="mb-2"><a href="#" class="text-secondary text-decoration-none">Opportunità di lavoro</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-3">
+          <ul class="list-unstyled mb-0">
+            <li class="mb-2"><a href="#" class="text-secondary text-decoration-none">FAQ</a></li>
+            <li class="mb-2"><a href="#" class="text-secondary text-decoration-none">Aiuto</a></li>
+            <li class="mb-2"><a href="#" class="text-secondary text-decoration-none">Informazioni aziendali</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-3">
+          <ul class="list-unstyled mb-0">
+            <li class="mb-2"><a href="#" class="text-secondary text-decoration-none">Account</a></li>
+            <li class="mb-2"><a href="#" class="text-secondary text-decoration-none">Termini di utilizzo</a></li>
+            <li class="mb-2"><a href="#" class="text-secondary text-decoration-none">Preferenze per i cookie</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="row mt-3 mt-md-4">
+        <div class="col-12 text-center">
+          <p class="mb-0 text-secondary small">© 2025 <span class="code-pink">CO</span>DE. Tutti i diritti riservati.
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>

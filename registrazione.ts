@@ -17,6 +17,13 @@ interface FormDatiUtente {
 
 // Classe per la validazione del form
 class FormValidator {
+  // Metodo per logging degli errori
+  private logError(message: string): void {
+    const timestamp = new Date().toLocaleTimeString();
+    console.log(`${timestamp} FormValidator: ${message}`);
+    alert(message);
+  }
+
   // Visualizza Password
   togglePasswordVisibility() {
     const showPasswordToggles = document.querySelectorAll(".show-password-toggle");
@@ -31,12 +38,14 @@ class FormValidator {
   }
 
   // Validazione del Nome
-  isValidName(name: string): boolean {
+  isValidName(name: string, fieldName: string = "nome"): boolean {
     if (name.trim() === "") {
+      this.logError(`Inserisci il tuo ${fieldName}, per favore`);
       return false;
     }
     // Controllo 2 caratteri
     if (name.trim().length < 2) {
+      this.logError(`Il ${fieldName} deve contenere almeno 2 caratteri`);
       return false;
     }
     return true;
@@ -45,13 +54,13 @@ class FormValidator {
   // Validazione della Mail
   isValidEmail(email: string): boolean {
     if (email.trim() === "") {
-      alert("Inserisci una mail");
+      this.logError("Inserisci una mail, per favore");
       return false;
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
-      alert("Inserisci una mail valida");
+      this.logError("Inserisci una mail valida, per favore");
       return false;
     }
 
@@ -67,7 +76,7 @@ class FormValidator {
     
     const telefonoRegex = /^[0-9+\s\-]{8,20}$/;
     if (!telefonoRegex.test(telefono)) {
-      alert("Inserisci un numero di telefono");
+      this.logError("Inserisci un numero di telefono valido, per favore");
       return false;
     }
     return true;
@@ -76,7 +85,7 @@ class FormValidator {
   // Validazione Nazione
   isValidNazione(nazione: string): boolean {
     if (nazione.trim() === "") {
-      alert("Seleziona o inserisci una nazione");
+      this.logError("Seleziona o inserisci una nazione, per favore");
       return false;
     }
     return true;
@@ -86,27 +95,27 @@ class FormValidator {
   isValidPassword(password: string): boolean {
     // Deve contenere almeno otto caratteri
     if (password.length < 8) {
-      alert("La password deve contenere almeno 8 caratteri");
+      this.logError("La password deve contenere almeno 8 caratteri");
       return false;
     }
     // Deve contenere almeno una lettera minuscola
     if (!/[a-z]/.test(password)) {
-      alert("La password deve contenere almeno una lettera minuscola");
+      this.logError("La password deve contenere almeno una lettera minuscola");
       return false;
     }
     // Deve contenere almeno una lettera maiuscola
     if (!/[A-Z]/.test(password)) {
-      alert("La password deve contenere almeno una lettera maiuscola");
+      this.logError("La password deve contenere almeno una lettera maiuscola");
       return false;
     }
     // Deve contenere almeno un numero
     if (!/\d/.test(password)) {
-      alert("La password deve contenere almeno un numero");
+      this.logError("La password deve contenere almeno un numero");
       return false;
     }
     // Deve contenere almeno un carattere speciale
     if (!/[!@#$%^&*]/.test(password)) {
-      alert("La password deve contenere almeno un carattere speciale");
+      this.logError("La password deve contenere almeno un carattere speciale");
       return false;
     }
     return true;
@@ -115,7 +124,7 @@ class FormValidator {
   // Conferma Password
   isValidPasswordConfirmation(password: string, confirmPassword: string): boolean {
     if (password !== confirmPassword) {
-      alert("Le password non coioncidono");
+      this.logError("Le password non coincidono, per favore");
       return false;
     }
     return true;
@@ -124,7 +133,7 @@ class FormValidator {
   // Termini e condizioni
   validateCheckbox(checkbox: HTMLInputElement): boolean {
     if (!checkbox.checked) {
-      alert("Devi accettare i termini e le condizioni");
+      this.logError("Devi accettare i termini e le condizioni, per favore");
       return false;
     }
     return true;
@@ -140,7 +149,7 @@ class FormValidator {
     // Verifica che il CAP contenga solo numeri
     const capRegex = /^\d+$/;
     if (!capRegex.test(cap)) {
-      alert("Il CAP deve contenere solo numeri");
+      this.logError("Il CAP deve contenere solo numeri, per favore");
       return false;
     }
     return true;
@@ -155,7 +164,7 @@ class FormValidator {
     
     // Verifica che la provincia sia di 2 caratteri
     if (provincia.trim().length !== 2) {
-      alert("La provincia deve essere di 2 caratteri (es. RM, MI, TO)");
+      this.logError("La provincia deve essere di 2 caratteri (es. RM, MI, TO)");
       return false;
     }
     return true;
@@ -168,59 +177,70 @@ class FormValidator {
 
   // VALIDAZIONE COMPLETA
   validate(formDatiUtente: FormDatiUtente): boolean {
+    console.log(`${new Date().toLocaleTimeString()} FormValidator: Inizio validazione form`);
+    
     // Validazione Nome
-    if (!this.isValidName(formDatiUtente.nome)) {
-      alert("Inserisci il tuo nome");
+    if (!this.isValidName(formDatiUtente.nome, "nome")) {
       return false;
     }
+    
     // Validazione Cognome
-    if (!this.isValidName(formDatiUtente.cognome)) {
-      alert("Inserisci il tuo cognome");
+    if (!this.isValidName(formDatiUtente.cognome, "cognome")) {
       return false;
     }
+    
     // Validazione Email
     if (!this.isValidEmail(formDatiUtente.email)) {
       return false;
     }
+    
     // Validazione Telefono
     if (!this.isValidTelefono(formDatiUtente.telefono)) {
       return false;
     }
+    
     // Validazione Nazione
     if (!this.isValidNazione(formDatiUtente.nazione)) {
       return false;
     }
+    
     // Validazione Indirizzo (opzionale)
     if (!this.isValidOptionalField(formDatiUtente.indirizzo)) {
       return false;
     }
+    
     // Validazione Citta (opzionale)
     if (!this.isValidOptionalField(formDatiUtente.citta)) {
       return false;
     }
+    
     // Validazione Provincia (opzionale)
     if (!this.isValidProvincia(formDatiUtente.provincia)) {
       return false;
     }
+    
     // Validazione CAP (opzionale)
     if (!this.isValidCap(formDatiUtente.cap)) {
       return false;
     }
+    
     // Validazione Password
     if (!this.isValidPassword(formDatiUtente.password)) {
       return false;
     }
+    
     // Validazione Conferma Password
     if (!this.isValidPasswordConfirmation(formDatiUtente.password, formDatiUtente.password2)) {
       return false;
     }
     
+    console.log(`${new Date().toLocaleTimeString()} FormValidator: Tutte le validazioni superate`);
     return true;
   }
 
   // Se tutto è ok, procede con la registrazione
   logFormData(formDatiUtente: FormDatiUtente) {
-    console.log("Dati del form inviati:");
+    console.log(`${new Date().toLocaleTimeString()} FormValidator: Dati del form inviati:`);
     console.log(formDatiUtente);
     alert("Registrazione avvenuta con successo!");
   }
@@ -229,6 +249,8 @@ class FormValidator {
 // Recupero dei dati dal form
 function handleSubmit(event: Event) {
   event.preventDefault();
+  
+  console.log(`${new Date().toLocaleTimeString()} Form: Submit avviato`);
 
   const nome = (<HTMLInputElement>document.getElementById("nome")).value;
   const cognome = (<HTMLInputElement>document.getElementById("cognome")).value;
@@ -265,25 +287,31 @@ function handleSubmit(event: Event) {
 
   // PRIMA valida tutti i campi del form
   if (!validator.validate(formDatiUtente)) {
+    console.log(`${new Date().toLocaleTimeString()} Form: Validazione fallita`);
     return; // Se ci sono errori nei campi esce subito
   }
 
   // Poi controlla il checkbox termini
   if (!validator.validateCheckbox(checkboxTermini)) {
+    console.log(`${new Date().toLocaleTimeString()} Form: Checkbox termini non accettati`);
     return;
   }
 
   // Se tutte le validazioni sono passate allora procede
+  console.log(`${new Date().toLocaleTimeString()} Form: Validazione completata con successo`);
   validator.logFormData(formDatiUtente);
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  console.log(`${new Date().toLocaleTimeString()} Form: Pagina caricata`);
+  
   const validator = new FormValidator();
   validator.togglePasswordVisibility();
 
   const form = document.getElementById("registrazioneForm");
   if (form) {
     form.addEventListener("submit", handleSubmit);
+    console.log(`${new Date().toLocaleTimeString()} Form: Listener submit aggiunto`);
   } else {
     console.error("Form non trovato!");
   }
